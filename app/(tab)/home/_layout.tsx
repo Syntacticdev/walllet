@@ -18,7 +18,6 @@ const Layout = () => {
                 tabBarStyle:{display:"flex"}
             })
         }
-        console.log(segments)
     }, [segments]);
 
 

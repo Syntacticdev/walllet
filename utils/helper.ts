@@ -15,20 +15,7 @@ export const copyToClipboard = async (address:string) => {
 };
 
 export const onShare = async (text:string) => {
-        try {
-            const result = await Share.share({message:text, title:"My Address"});
-            if (result.action === Share.sharedAction) {
-                if (result.activityType) {
-                    // shared with activity type of result.activityType
-                } else {
-                    // shared
-                }
-            } else if (result.action === Share.dismissedAction) {
-                // dismissed
-            }
-        } catch (error: any) {
-            // Alert.alert(error.message);
-        }
+            await Share.share({message:text, title:"My Address"});
     };
 
 export const fetchCopiedText = async (setCopiedText: React.Dispatch<React.SetStateAction<string>>) => {
